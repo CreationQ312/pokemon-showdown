@@ -25633,7 +25633,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		name: "Galvantula-Delta",
 		types: ["Bug", "Fire"],
 		baseStats: {hp: 70, atk: 75, def: 60, spa: 111, spd: 60, spe: 96 },
-		abilities: { 0: "Compound Eyes", 1: "Swarm", H: "Infernal Webs" },
+		abilities: { 0: "Compound Eyes", 1: "Infernal Webs", H: "Swarm" },
 		weightkg: 14.3,
 		heightm: 0.8,
 		color: "Red",
