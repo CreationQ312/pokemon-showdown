@@ -10772,5 +10772,207 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		name: "Effluence",
 		rating: 2,
 		num: -129,
-	}
+	},
+	machinabond: {
+		onAfterUseItem(item, pokemon) {
+			if ((pokemon.species.id === "tinkatonbond" ||
+					(pokemon.species.id === "tinkaton" &&
+						pokemon.ability === "machinabond")) &&
+				pokemon.hp &&
+				!pokemon.transformed) {
+			this.add("-activate", pokemon, "ability: Machina Bond");
+			pokemon.formeChange("Tinkaton-Machina", this.effect, true);
+				}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'gigatonhammer' && attacker.species.name === 'Tinkaton-Machina' && !attacker.transformed) {
+				move.basePower = 140;
+				if(move.flags['cantusetwice']){ 
+				delete move.flags['cantusetwice'];
+			}
+			}
+		},
+		flags: {},
+		name: "Machina Bond",
+		rating: 4, 
+		num: -130,
+	},
+	prowlbond: {
+		onFoeSwitchOut(pokemon) {
+			let source = this.activePokemon;
+			if ((source.species.id === "luxraybond" ||
+					(source.species.id === "luxray" &&
+						source.ability === "prowlbond")) &&
+				source.hp &&
+				!source.transformed){
+			this.add('-activate', source, 'ability: Prowl Bond');
+			source.formeChange("Luxray-Prowl", this.effect, true);
+				}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'wildcharge' && attacker.species.name === 'Luxray-Prowl' && !attacker.transformed) {
+				move.basePower = 85;
+				delete move.recoil;
+			}
+		},
+		flags: {},
+		name: "Prowl Bond",
+		rating: 4,
+		num: -131,
+	},
+	stratabond: {
+		onStart(pokemon) {
+			if (this.field.isWeather('sandstorm') && 
+			(pokemon.species.id === "torterrabond" ||
+					(pokemon.species.id === "luxray" &&
+						pokemon.ability === "prowlbond")) &&
+				pokemon.hp &&
+				!pokemon.transformed) {
+				this.add('-activate', pokemon, 'ability: Strata Bond');
+				pokemon.formeChange("Torterra-Strata", this.effect, true);
+			}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'earthquake' && attacker.species.name === 'Torterra-Strata' && !attacker.transformed) {
+				if (!move.secondaries) move.secondaries = [];
+				move.secondaries.push({
+					chance: 20,
+					boosts: {
+						def: -1,
+					}
+				});
+			}
+		},
+		flags: {},
+		name: "Strata Bond",
+		rating: 4,
+		num: -132,
+	},
+	ampbond: {
+		onStart(pokemon) {
+			if (this.field.isTerrain('electricterrain') && (pokemon.species.id === "vikavoltbond" ||
+					(pokemon.species.id === "vikavolt" &&
+						pokemon.ability === "ampbond")) &&
+				pokemon.hp &&
+				!pokemon.transformed) {
+				this.add('-activate', pokemon, 'ability: Amp Bond');
+				pokemon.formeChange("Vikavolt-Amp", this.effect, true);
+			}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'zapcannon' && attacker.species.name === 'Vikavolt-Amp' && !attacker.transformed) {
+				move.accuracy = 100;
+				delete move.secondaries;
+			}
+		},
+		flags: {},
+		name: "Amp Bond",
+		rating: 4,
+		num: -133,
+	},
+	charmbond: { //fuuuck its 2 am and i cant be bothered to figure this out its on you creationQ
+		//issue is how do i add the charm chance on only the last hit
+		onHit(target, source, move) {
+			if (!hitcount) {let hitcount = 0;}
+			if (hitcount == 5) {
+				this.add('-activate', source, 'ability: Charm Bond');
+				source.formeChange('Cinccino-Charm', this.effect, true);
+			} else
+			{hitcount++;}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'tailslap' && attacker.species.name && !attacker.transformed) {
+				if (!move.secondaries) move.secondaries = [];
+				move.secondaries.push({
+
+				})
+			}
+		},
+		flags: {},
+		name: "Charm Bond",
+		rating: 4,
+		num: -134
+	},
+	coralbond: {
+		onStart(pokemon) {
+			if (!(pokemon.species.id === "kingdrabond" ||
+					(pokemon.species.id === "kingdra" &&
+						pokemon.ability === "coralbond"))) return;
+				const alliesWithUser = pokemon.side.pokemon;
+				let waterCounter = 0;
+				for (const ally of alliesWithUser) {
+					if (ally.hasType('Water')) {
+						waterCounter++;
+					}
+				}
+				if (waterCounter >= 3 && pokemon.hp && !pokemon.transformed) {
+					this.add('-activate', pokemon, 'ability: Coral Bond');
+					pokemon.formeChange('Kingdra-Coral', this.effect, true);
+				}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'hydropump' && attacker.species.name && !attacker.transformed) {
+				move.basePower = 120;
+				move.accuracy = 100;
+			}
+		},
+		flags: {},
+		name: "Coral Bond",
+		rating: 4,
+		num: -135,
+	},
+	crushbond: {
+		onHit(target, source, move) {
+			if (source.lastMove.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
+					(source.species.id === "crawdaunt" &&
+						source.ability === "crushbond")) &&
+				source.hp &&
+				!source.transformed) {
+				this.add('-activate', source, 'ability: Crush Bond');
+				source.formeChange('Crawdaunt-Crush', this.effect, true);
+			}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'crabhammer' && attacker.species.name === 'Crawdaunt-Crush' && !attacker.transformed) {
+				move.accuracy = 100;
+				if (!move.secondaries) move.secondaries = [];
+				move.secondaries.push({
+					chance: 100,
+					volatileStatus: "healblock",
+				})
+			}
+		},
+		flags: {},
+		name: "Crush Bond",
+		rating: 4,
+		num: -136,
+	},
+	fangbond: {
+		onSetStatus(status, target, source, effect) {
+			if (status.id == "psn" && status.id == "tox" && (source.species.id === "gliscorbond" ||
+					(source.species.id === "gliscor" &&
+						source.ability === "fangbond")) &&
+				source.hp &&
+				!source.transformed) {
+					this.add('-activate', source, 'ability: Fang Bond');
+					source.formeChange('Gliscor-Fang', this.effect, true);
+					source.cureStatus();
+				}
+		},
+		onModifyMove(move, attacker) {
+			if (move.id === 'poisonjab' && attacker.species.name === 'Gliscor-Fang' && !attacker.transformed) {
+				move.basePower = 90;
+				if (move.secondaries) {
+				for (const secondary of move.secondaries) {
+					if (secondary.chance) secondary.chance = 50;
+				}
+			}
+			}
+		},
+		flags: {},
+		name: "Fang Bond",
+		rating: 4,
+		num: -137,
+	},
+	
 };
