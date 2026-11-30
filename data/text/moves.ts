@@ -942,6 +942,11 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		name: "Catastropika",
 		shortDesc: "No additional effect.",
 	},
+	causticflurry: {
+		name: "Caustic Flurry",
+		desc: "Hits four times. This move checks accuracy for each hit, and the attack ends if the target avoids a hit. If one of the hits breaks the target's substitute, it will take damage for the remaining hits.",
+		shortDesc: "Hits 4 times. Each hit can miss.",
+	},
 	ceaselessedge: {
 		name: "Ceaseless Edge",
 		desc: "If this move is successful, it sets up a hazard on the opposing side of the field, damaging each opposing Pokemon that switches in, unless it is a Flying-type Pokemon or has the Levitate Ability. A maximum of three layers may be set, and opponents lose 1/8 of their maximum HP with one layer, 1/6 of their maximum HP with two layers, and 1/4 of their maximum HP with three layers, all rounded down. Can be removed from the opposing side if any Pokemon uses Tidy Up, or if any opposing Pokemon uses Mortal Spin, Rapid Spin, or Defog successfully, or is hit by Defog.",
@@ -1483,8 +1488,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	depthdecree: {
 		name: "Depth Decree",
-		shortDesc: "In Sun: Ability = Sheer Force and sun is removed.",
-		desc: "When used, this pokemon's ability becomes Sheer Force, and sun is removed.",
+		shortDesc: "Torments the target for 3 turns if it isn't already tormented.",
 	},
 	destinybond: {
 		name: "Destiny Bond",
@@ -2756,7 +2760,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	galecocoon: {
 		name: "Gale Cocoon",
-		shortDesc: "Protects from damaging attacks; heals 1/2 HP if contact.",
+		shortDesc: "Protects from damaging attacks; heals 1/2 HP if the move is non-contact.",
 	},
 	gastroacid: {
 		name: "Gastro Acid",
@@ -7560,7 +7564,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	thebelltolls: {
 		name: "The Bell Tolls",
 		desc: "If it is this Pokemon's first turn on the field, then it raises Special Attack by 1.",
-		shortDesc: "Once per match: raise SpA by 1.",
+		shortDesc: "Once per switch-in: raise SpA by 1.",
 	},
 	thicketoutgrowth: {
 		name: "Thicket Outgrowth",
@@ -7697,10 +7701,6 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		desc: "Paralyzes the target. This move does not ignore type immunity.",
 		shortDesc: "Paralyzes the target.",
 	},
-	ticketoutgrowth: {
-		name: "Ticket Outgrowth",
-		shortDesc: "Removes hazards, puts up leechseed if it does.",
-	},
 	tickle: {
 		name: "Tickle",
 		desc: "Lowers the target's Attack and Defense by 1 stage.",
@@ -7713,7 +7713,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	titanbuster: {
 		name: "Titan Buster",
-		shortDesc: "Charges turn 1. Hits turn 2. No charge in sunlight.",
+		shortDesc: "More power the heavier the target. Type depends on the held Stinger.",
 	},
 	titaniumtempest: {
 		name: "Titanium Tempest",
