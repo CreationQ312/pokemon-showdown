@@ -10436,7 +10436,8 @@ export const Moves: import("../sim/dex-moves").MoveDataTable = {
 			durationCallback(target, source, effect) {
 				if (
 					effect?.name === "Psychic Noise" ||
-					effect?.name === "Wild Wire"
+					effect?.name === "Wild Wire" || 
+					effect?.name === 'Crabhammer'
 				) {
 					return 2;
 				}
