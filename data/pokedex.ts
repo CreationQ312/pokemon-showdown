@@ -24011,7 +24011,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 	},
 	greninjadeltabond: {
 		num: 658,
-		name: "Greninja-Delta",
+		name: "Greninja-Delta-Bond",
 		types: ["Water", "Rock"],
 		baseStats: { hp: 72, atk: 115, def: 89, spa: 83, spd: 66, spe: 105 },
 		abilities: { 0: "Battle Bond" },
@@ -27135,4 +27135,5 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		eggGroups: ["Water 1", "Field"],
 		prevo: "Prinplup-Delta",
 	},
+	
 };
