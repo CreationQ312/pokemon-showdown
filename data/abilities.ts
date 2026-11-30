@@ -10798,7 +10798,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -130,
 	},
 	prowlbond: {
-		onFoeSwitchOut(source) {
+		onFoeSwitchOut(pokemon) {
+			let source = this.activePokemon;
 			if ((source.species.id === "luxraybond" ||
 					(source.species.id === "luxray" &&
 						source.ability === "prowlbond")) &&
@@ -10922,7 +10923,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 	},
 	crushbond: {
 		onHit(target, source, move) {
-			if (move.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
+			if (source.lastMove.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
 					(source.species.id === "crawdaunt" &&
 						source.ability === "crushbond")) &&
 				source.hp &&
@@ -10948,7 +10949,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 	},
 	fangbond: {
 		onSetStatus(status, target, source, effect) {
-			if (status.id !== "psn" && status.id !== "tox" && (source.species.id === "gliscorbond" ||
+			if (status.id == "psn" && status.id == "tox" && (source.species.id === "gliscorbond" ||
 					(source.species.id === "gliscor" &&
 						source.ability === "fangbond")) &&
 				source.hp &&
