@@ -10931,7 +10931,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 				}
 		},
 		onModifyMove(move, attacker) {
-			if (move.id === 'hydropump' && attacker.species.name && !attacker.transformed) {
+			if (move.id === 'hydropump' && attacker.species.name === 'Kingdra-Coral' && !attacker.transformed) {
 				move.basePower = 120;
 				move.accuracy = true;
 			}
