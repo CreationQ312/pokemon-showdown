@@ -10923,14 +10923,14 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -135,
 	},
 	crushbond: {
-		onHit(target, source, move) {
-			if (this.activeMove?.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
-					(source.species.id === "crawdaunt" &&
-						source.ability === "crushbond")) &&
-				source.hp &&
-				!source.transformed) {
-				this.add('-activate', source, 'ability: Crush Bond');
-				source.formeChange('Crawdaunt-Crush', this.effect, true);
+		onSourceDamagingHit(damage, defender, attacker, move) {
+			if (move.id === 'crabhammer' && (attacker.species.id === "crawdauntbond" ||
+					(attacker.species.id === "crawdaunt" &&
+						attacker.ability === "crushbond")) &&
+				attacker.hp &&
+				!attacker.transformed) {	
+				this.add('-activate', attacker, 'ability: Crush Bond');
+				attacker.formeChange('Crawdaunt-Crush', this.effect, true);
 			}
 		},
 		onModifyMove(move, attacker) {
@@ -10972,8 +10972,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -137,
 	},
 	cellbond: {
-		onHit(target, source, move) {
-			if (this.activeMove?.id === 'recover' && (source.species.id === "reuniclusbond" ||
+		onAfterMove(target, source, move) {
+			if (move.id === 'recover' && (source.species.id === "reuniclusbond" ||
 					(source.species.id === "reuniclus" &&
 						source.ability === "cellbond")) &&
 				source.hp &&
