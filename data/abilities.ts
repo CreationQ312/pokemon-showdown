@@ -10882,7 +10882,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 				source.species.id === "cinccinobond" || source.species.id === "cinccinocharm"
 			){
 				source.abilityState.hitCount++;
-				if (source.abilityState.hitCount === 5 && source.species.id === "cinccinobond" || (source.species.id === "cinccino" && source.ability === "charmbond")) {
+				if (source.abilityState.hitCount === 5 && (source.species.id === "cinccinobond" || (source.species.id === "cinccino" && source.ability === "charmbond"))) {
 					this.add('-activate', source, 'ability: Charm Bond');
 					source.formeChange('Cinccino-Charm', this.effect, true);
 				}
