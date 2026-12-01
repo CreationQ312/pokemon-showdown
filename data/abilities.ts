@@ -10914,7 +10914,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onModifyMove(move, attacker) {
 			if (move.id === 'hydropump' && attacker.species.name && !attacker.transformed) {
 				move.basePower = 120;
-				move.accuracy = 100;
+				move.accuracy = true;
 			}
 		},
 		flags: {},
@@ -10923,8 +10923,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -135,
 	},
 	crushbond: {
-		onAfterMove(target, source, move) {
-			if (source.lastMove.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
+		onHit(target, source, move) {
+			if (this.activeMove?.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
 					(source.species.id === "crawdaunt" &&
 						source.ability === "crushbond")) &&
 				source.hp &&
@@ -10972,8 +10972,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -137,
 	},
 	cellbond: {
-		onAfterMove(target, source, move) {
-			if (source.lastMove.id === 'recover' && (source.species.id === "reuniclusbond" ||
+		onHit(target, source, move) {
+			if (this.activeMove?.id === 'recover' && (source.species.id === "reuniclusbond" ||
 					(source.species.id === "reuniclus" &&
 						source.ability === "cellbond")) &&
 				source.hp &&
@@ -10983,17 +10983,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 			}
 		},
 		onModifyMove(move, attacker) {
-			move.onHit = {onHit(pokemon){
-			let move: Move | ActiveMove | null = this.lastMove;
-			if (!move) return;
-
-			if (move.isMax && move.baseMove)
-				move = this.dex.moves.get(move.baseMove);
-			if (move.flags["failcopycat"] || move.isZ || move.isMax) {
-				return false;
-			}
-			this.actions.useMove(move.id, pokemon);
-		}};
+		//hardcode in moves.ts/recover
 		move.callsMove = true;
 		},
 		flags: {},
