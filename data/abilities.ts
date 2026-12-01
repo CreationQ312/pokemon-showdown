@@ -10800,15 +10800,18 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 	},
 	prowlbond: {
 		onFoeSwitchOut(pokemon) {
-			let source = this.activePokemon;
-			if ((source.species.id === "luxraybond" ||
-					(source.species.id === "luxray" &&
-						source.ability === "prowlbond")) &&
-				source.hp &&
-				!source.transformed){
-			this.add('-activate', source, 'ability: Prowl Bond');
-			source.formeChange("Luxray-Prowl", this.effect, true);
+			let possibleSource = pokemon.adjacentFoes();
+			for (const source of possibleSource) {
+				if ((
+					source.species.id === "luxraybond" ||
+					(source.species.id === "luxray" && source.ability === "prowlbond")) &&
+					source.hp &&
+					!source.transformed
+				){
+					this.add('-activate', source, 'ability: Prowl Bond');
+					source.formeChange("Luxray-Prowl", this.effect, true);
 				}
+			}
 		},
 		onModifyMove(move, attacker) {
 			if (move.id === 'wildcharge' && attacker.species.name === 'Luxray-Prowl' && !attacker.transformed) {
@@ -10871,24 +10874,40 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		rating: 4,
 		num: -133,
 	},
-	charmbond: { //fuuuck its 2 am and i cant be bothered to figure this out its on you creationQ
-		//issue is how do i add the charm chance on only the last hit
-		onHit(target, source, move) {
-			if (!hitcount) {let hitcount = 0;}
-			if (hitcount == 5) {
-				this.add('-activate', source, 'ability: Charm Bond');
-				source.formeChange('Cinccino-Charm', this.effect, true);
-			} else
-			{hitcount++;}
+	charmbond: {
+		onFoeDamagingHit(damage, target, source, move) {
+			if (!source.abilityState.hitCount) source.abilityState.hitCount = 0;
+			if (
+				(source.species.id === "cinccino" && source.ability === "charmbond") ||
+				source.species.id === "cinccinobond" || source.species.id === "cinccinocharm"
+			){
+				source.abilityState.hitCount++;
+				if (source.abilityState.hitCount === 5 && source.species.id === "cinccinobond" || (source.species.id === "cinccino" && source.ability === "charmbond")) {
+					this.add('-activate', source, 'ability: Charm Bond');
+					source.formeChange('Cinccino-Charm', this.effect, true);
+				}
+			}
+			if (source.abilityState.hitCount >=4 && target.item !== "covertcloak") {
+				target.addVolatile("attract", this.effectState.source); // FIX ME
+			}
+			this.hint(`target: ${target.name} source: ${source.name} move: ${move.name} nr of hits: ${source.abilityState.hitCount}`);
 		},
-		onModifyMove(move, attacker) {
-			if (move.id === 'tailslap' && attacker.species.name && !attacker.transformed) {
+		onResidual(target, source, effect) {
+			target.abilityState.hitCount = 0;
+		},/*
+		onModifyMove(move, pokemon, target) {
+			if(
+				pokemon.species.id==="cinccinocharm" || 
+				pokemon.species.id ==="cinccinobond" ||
+				(pokemon.species.id === "cinccino" && pokemon.ability === "charmbond") && 
+				pokemon.abilityState.hitCount >= 4){
 				if (!move.secondaries) move.secondaries = [];
 				move.secondaries.push({
-
+					chance: 100,
+					volatileStatus: "attract",
 				})
 			}
-		},
+		},*/
 		flags: {},
 		name: "Charm Bond",
 		rating: 4,
