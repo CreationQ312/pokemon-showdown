@@ -27215,7 +27215,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		color: "Blue",
 		eggGroups: ["Field"],
 		requiredAbility: "Prowl Bond",
-		battleOnly: "Luxray-Prowl",
+		battleOnly: "Luxray-Bond",
 	},
 	torterrabond: {
 		num: 389,
