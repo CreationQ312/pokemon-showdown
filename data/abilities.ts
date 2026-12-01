@@ -10828,8 +10828,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onStart(pokemon) {
 			if (this.field.isWeather('sandstorm') && 
 			(pokemon.species.id === "torterrabond" ||
-					(pokemon.species.id === "luxray" &&
-						pokemon.ability === "prowlbond")) &&
+					(pokemon.species.id === "torterra" &&
+						pokemon.ability === "stratabond")) &&
 				pokemon.hp &&
 				!pokemon.transformed) {
 				this.add('-activate', pokemon, 'ability: Strata Bond');
