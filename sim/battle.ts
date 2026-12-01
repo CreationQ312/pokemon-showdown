@@ -1693,7 +1693,7 @@ export class Battle {
 				for (const moveSlot of pokemon.moveSlots) {
 					const activeMove = this.dex.getActiveMove(moveSlot.id);
 					this.singleEvent('DisableMove', activeMove, null, pokemon);
-					if (activeMove.flags['cantusetwice'] && pokemon.lastMove?.id === moveSlot.id) {
+					if (activeMove.flags['cantusetwice'] && pokemon.lastMove?.id === moveSlot.id && !(activeMove.id === 'gigatonhammer' && pokemon.species.name === "Tinkaton-Machina" && pokemon.hasAbility('machinabond'))) { //hardcode for Tinkaton-Machina
 						pokemon.disableMove(pokemon.lastMove.id);
 					}
 				}

@@ -48,6 +48,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "This Pokemon is immune to Fighting-type attacks, and additionally heals 25% HP when hit by one. If the user's ally has no item, the user gives its item to its ally.",
 		shortDesc: "Heals 25% HP from Fighting moves; Fighting immmunity. Gives its item to itemless ally.",
 	},
+	ampbond: {
+		name: "Amp Bond",
+		shortDesc: "Electric Terrain: becomes Vikavolt-Amp. Zap Cannon is 100% accurate and no longer paras.",
+		desc: "If this Pokemon is Vikavolt, and it switches in while Electric Terrain is active, it becomes Vikavolt-Amp. Zap Cannon becomes 100% accurate and loses the ability to paralyze the targeted Pokemon.",
+	},
 	ampedvoice: {
 		name: "Amped Voice",
 		shortDesc: "This Pokemon's sound moves become Electric type.",
@@ -255,6 +260,16 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		name: "Brilliance",
 		shortDesc: "On switch-in, this pokemon lowers the Special Attack of opponents by 1.",
 	},
+	cellbond: {
+		name: "Cell Bond",
+		desc: "If this Pokemon is Reuniclus and it successfully uses Recover, it becomes Reuniclus-Cell. Upon using Recover, this Pokemon will also use the most recently used move, similar to Copycat.",
+		shortDesc: "Use Recover: become Reuniclus-Cell. Recover copies last used move.",
+	},	
+	charmbond: {
+		name: "Charm Bond",
+		desc: "If this Pokemon is Cinccino, and it has landed a multihit move that hit 5 times, it becomes Cinccino-Charm. The last hit of Tail Slap gains a 30% chance to infatuate the target.",
+		shortDesc: "5 hit multihit: become Cinccino-Charm. Tail Slap: 30% to infatuate on last hit.",
+	},
 	checkmate: {
 		name: "Checkmate",
 		desc: "This Pokemon's moves have their power multiplied by 1+(X*0.1), where X is the total number of times any Pokemon has fainted on the user's side when this Ability became active, and X cannot be greater than 5.",
@@ -364,6 +379,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		name: "Conviction",
 		shortDesc: "This Pokemon's attacks that are super effective against the target do 1.25x damage.",
 	},
+	coralbond: {
+		name: "Coral Bond",
+		desc: "If this Pokemon is Kingdra and there are 2 or more Water-type Pokemon on your team, it becomes Kingdra-Coral. Hydro Pump no longer misses and its power is increased to 120.",
+		shortDesc: "2+ water-types on team: becomes Kingdra-Coral. Hydro Pump: can't miss, 120 BP."
+	},
 	corrosion: {
 		name: "Corrosion",
 		shortDesc: "This Pokemon can poison or badly poison a Pokemon regardless of its typing.",
@@ -397,6 +417,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	crescentform: {
 		name: "Crescent Form",
 		shortDesc: "Takes 50% less from, and deals 30% more damage with Beam, Pulse, and Light moves.",
+	},
+	crushbond: {
+		name: "Crush Bond",
+		desc: "If this Pokemon is Crawdaunt and it successfully uses Crabhammer, it becomes Crawdaunt-Crush. Crabhammer is now 100% accurate and applies 2 turns of Heal Block.",
+		shortDesc: "Lands Crabhammer: becomes Crawdaunt-Crush. Crabhammer is 100% accurate and heal blocks.",
 	},
 	cudchew: {
 		name: "Cud Chew",
@@ -676,6 +701,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc: "While this Pokemon is active, a Fairy move used by any Pokemon has 1.33x power.",
 
 		start: "  [POKEMON] is radiating a fairy aura!",
+	},
+	fangbond: {
+		name: "Fang Bond",
+		desc: "If this Pokemon is Gliscor and it becomes afflicted with Poison or Toxic Poison, it becomes Gliscor-Fang. Poison Jab now has a 50% chance to poison and its power increases to 90.",
+		shortDesc: "Poisoned: become Gliscor-Fang. Poison Jab is 90 BP and has a 50% psn chance.",
 	},
 	fatalize: {
 		name: "Fatalize",
@@ -1217,6 +1247,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	longreach: {
 		name: "Long Reach",
 		shortDesc: "This Pokemon's attacks do not make contact with the target.",
+	},
+	machinabond: {
+		name: "Machina Bond",
+		shortDesc: "Item used: becomes Tinkaton-Machina. Gigaton Hammer: no recharge, 140 BP.",
+		desc: "If this Pokemon is Tinkaton and it uses an item, it becomes Tinkaton-Machina. After transforming, Gigaton Hammer's power changes to 140 and it no longer needs to recharge.",
 	},
 	malicemender: {
 		name: "Malice Mender",
@@ -1763,6 +1798,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		activateFromItem: "  [POKEMON] used its Booster Energy to activate Protosynthesis!",
 		start: "  [POKEMON]'s [STAT] was heightened!",
 		end: "  The effects of [POKEMON]'s Protosynthesis wore off!",
+	},
+	prowlbond: {
+		name: "Prowl Bond",
+		desc: "If this Pokemon is Luxray and an opposing Pokemon switches out, it becomes Luxray-Prowl. Wild Charge's BP reduces to 85 and no longer inflicts recoil on the user.",
+		shortDesc: "Foe switches out: become Luxray-Prowl. Wild Charge: 85 BP, no recoil.",
 	},
 	prowler: {
 		name: "Prowler",
@@ -2338,6 +2378,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		},
 
 		activate: "#lightningrod",
+	},
+	stratabond: {
+		name: "Strata Bond",
+		desc: "If this Pokemon is Torterra and it switches in while Sandstorm is active, it becomes Torterra-Strata. Earthquake gains a 20% chance to lower hit Pokemon's defense by one stage.",
+		shortDesc: "Sandstorm: become Torterra-Strata. Earthquake gains 20% chance to drop defense.",
 	},
 	strongjaw: {
 		name: "Strong Jaw",

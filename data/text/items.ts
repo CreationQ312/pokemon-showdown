@@ -1774,6 +1774,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 		name: "Red Orb",
 		shortDesc: "If held by a Groudon, this item triggers its Primal Reversion in battle.",
 	},
+	regicore: {
+		name: "Regicore",
+		shortDesc: "Regigigas: Nullifies Slow Start, 1.1x power attacks."
+	},
 	repeatball: {
 		name: "Repeat Ball",
 		shortDesc: "A Poke Ball that works well on Pokemon species that were previously caught.",
