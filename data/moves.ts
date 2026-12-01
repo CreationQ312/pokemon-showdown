@@ -18098,6 +18098,18 @@ export const Moves: import("../sim/dex-moves").MoveDataTable = {
 		pp: 5,
 		priority: 0,
 		flags: { snatch: 1, heal: 1, metronome: 1 },
+		onHit(pokemon) {
+			if (!(pokemon.species.name === 'Reuniclus-Cell' && pokemon.hasAbility('cellbond'))) return; 
+			let move: Move | ActiveMove | null = this.lastMove;
+			if (!move) return;
+
+			if (move.isMax && move.baseMove)
+				move = this.dex.moves.get(move.baseMove);
+			if (move.flags["failcopycat"] || move.isZ || move.isMax) {
+				return false;
+			}
+			this.actions.useMove(move.id, pokemon);
+		}, //hardcode for reuniclus-cell's bond ability
 		heal: [1, 2],
 		target: "self",
 		type: "Normal",

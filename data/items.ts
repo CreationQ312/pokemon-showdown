@@ -9559,4 +9559,22 @@ export const Items: import("../sim/dex-items").ItemDataTable = {
 		itemUser: ["Silent Sting"],
 		num: -56,
 	},
+	regicore: {
+		name: "Regicore",
+		spritenum: 743,
+		onTakeItem(item, pokemon, source) {
+			if ((source && source.baseSpecies.num === 486) || pokemon.baseSpecies.num === 486) {
+				return false;
+			}
+			return true;
+		},
+		onBasePowerPriority: 15,
+		onBasePower(basePower, user, target, move) {
+			if (user.baseSpecies.name === ("Regigigas")) {
+				return this.chainModify([4505, 4096]);
+			}
+		},
+		itemUser: ["Regigigas"],
+		num: -57,
+	},
 };

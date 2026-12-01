@@ -7519,6 +7519,9 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 	},
 	slowstart: {
 		onStart(pokemon) {
+			if (pokemon.species.name === "Regigigas" && pokemon.hasItem('regicore')) {
+				return;
+			}
 			this.add('-start', pokemon, 'ability: Slow Start');
 			this.effectState.counter = 5;
 		},
@@ -10787,9 +10790,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onModifyMove(move, attacker) {
 			if (move.id === 'gigatonhammer' && attacker.species.name === 'Tinkaton-Machina' && !attacker.transformed) {
 				move.basePower = 140;
-				if(move.flags['cantusetwice']){ 
 				delete move.flags['cantusetwice'];
-			}
 			}
 		},
 		flags: {},
@@ -10932,7 +10933,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onModifyMove(move, attacker) {
 			if (move.id === 'hydropump' && attacker.species.name && !attacker.transformed) {
 				move.basePower = 120;
-				move.accuracy = 100;
+				move.accuracy = true;
 			}
 		},
 		flags: {},
@@ -10941,14 +10942,14 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -135,
 	},
 	crushbond: {
-		onHit(target, source, move) {
-			if (source.lastMove.id === 'crabhammer' && (source.species.id === "crawdauntbond" ||
-					(source.species.id === "crawdaunt" &&
-						source.ability === "crushbond")) &&
-				source.hp &&
-				!source.transformed) {
-				this.add('-activate', source, 'ability: Crush Bond');
-				source.formeChange('Crawdaunt-Crush', this.effect, true);
+		onSourceDamagingHit(damage, defender, attacker, move) {
+			if (move.id === 'crabhammer' && (attacker.species.id === "crawdauntbond" ||
+					(attacker.species.id === "crawdaunt" &&
+						attacker.ability === "crushbond")) &&
+				attacker.hp &&
+				!attacker.transformed) {	
+				this.add('-activate', attacker, 'ability: Crush Bond');
+				attacker.formeChange('Crawdaunt-Crush', this.effect, true);
 			}
 		},
 		onModifyMove(move, attacker) {
@@ -10967,16 +10968,12 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		num: -136,
 	},
 	fangbond: {
-		onSetStatus(status, target, source, effect) {
-			if (status.id == "psn" && status.id == "tox" && (source.species.id === "gliscorbond" ||
-					(source.species.id === "gliscor" &&
-						source.ability === "fangbond")) &&
-				source.hp &&
-				!source.transformed) {
-					this.add('-activate', source, 'ability: Fang Bond');
-					source.formeChange('Gliscor-Fang', this.effect, true);
-					source.cureStatus();
-				}
+		onUpdate(pokemon) {
+			if ((pokemon.status === "psn" || pokemon.status === "tox") && (pokemon.species.id === 'gliscorbond' || (pokemon.species.id === 'gliscor' && pokemon.ability === 'fangbond')) && pokemon.hp && !pokemon.transformed) {
+				this.add("-activate", pokemon, "ability: Fang Bond");
+				pokemon.formeChange('Gliscor-Fang', this.effect, true);
+				pokemon.cureStatus();
+			}
 		},
 		onModifyMove(move, attacker) {
 			if (move.id === 'poisonjab' && attacker.species.name === 'Gliscor-Fang' && !attacker.transformed) {
@@ -10993,5 +10990,24 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		rating: 4,
 		num: -137,
 	},
-	
+	cellbond: {
+		onAfterMove(target, source, move) {
+			if (move.id === 'recover' && (source.species.id === "reuniclusbond" ||
+					(source.species.id === "reuniclus" &&
+						source.ability === "cellbond")) &&
+				source.hp &&
+				!source.transformed) {
+				this.add('-activate', source, 'ability: Cell Bond');
+				source.formeChange('Reuniclus-Cell', this.effect, true);
+			}
+		},
+		onModifyMove(move, attacker) {
+		//hardcode in moves.ts/recover
+		move.callsMove = true;
+		},
+		flags: {},
+		name: "Cell Bond",
+		rating: 4,
+		num: -138,
+	},
 };
