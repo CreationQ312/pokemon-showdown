@@ -10799,19 +10799,18 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 	},
 	prowlbond: {
 		onFoeSwitchOut(pokemon) {
-			let source = pokemon.adjacentFoes();
-			this.hint(`source :${source}`)
-			/*
-			let source = this.activePokemon;
-			if ((source.species.id === "luxraybond" ||
-					(source.species.id === "luxray" &&
-						source.ability === "prowlbond")) &&
-				source.hp &&
-				!source.transformed){
-			this.add('-activate', source, 'ability: Prowl Bond');
-			source.formeChange("Luxray-Prowl", this.effect, true);
+			let possibleSource = pokemon.adjacentFoes();
+			for (const source of possibleSource) {
+				if ((
+					source.species.id === "luxraybond" ||
+					(source.species.id === "luxray" && source.ability === "prowlbond")) &&
+					source.hp &&
+					!source.transformed
+				){
+					this.add('-activate', source, 'ability: Prowl Bond');
+					source.formeChange("Luxray-Prowl", this.effect, true);
 				}
-			*/
+			}
 		},
 		onModifyMove(move, attacker) {
 			if (move.id === 'wildcharge' && attacker.species.name === 'Luxray-Prowl' && !attacker.transformed) {
