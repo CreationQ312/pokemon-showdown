@@ -30,6 +30,13 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: "This Pokemon's Normal-type moves become Flying type and have 1.3x power.",
 		},
 	},
+	afterimage: {
+		name: "Afterimage",
+		desc: "At the end of each turn, this Pokemon uses Ice Shard if neither it nor its substitute was hit by a damaging move during that turn. Ice Shard is used even if this Pokemon does not know it, and no PP is spent.",
+		shortDesc: "End of turn: uses Ice Shard if neither it nor its substitute was hit by an attack.",
+
+		activate: "  [POKEMON] strikes from its afterimage!",
+	},
 	aftermath: {
 		name: "Aftermath",
 		desc: "If this Pokemon is knocked out with a contact move, that move's user loses 1/4 of its maximum HP, rounded down. This effect is prevented if the move's user has the Magic Guard Ability or if any active Pokemon has the Damp Ability.",
