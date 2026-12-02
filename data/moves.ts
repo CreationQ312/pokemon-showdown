@@ -28535,4 +28535,24 @@ export const Moves: import("../sim/dex-moves").MoveDataTable = {
 		target: "normal",
 		type: "Poison",
 	},
+	snowmirage: {
+		num: -161,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Snow Mirage",
+		pp: 5,
+		priority: 1,
+		flags: { snatch: 1, metronome: 1 },
+		onTry(source) {
+			if (source.activeMoveActions > 1) {
+				this.hint("Snow Mirage only works on your first turn out.");
+				return false;
+			}
+		},
+		volatileStatus: "substitute",
+		weather: 'snowscape',
+		target: "self",
+		type: "Ice",
+	},
 };
