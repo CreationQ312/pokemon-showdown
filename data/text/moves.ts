@@ -6665,6 +6665,11 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		desc: "Has a 40% chance to lower the target's Special Defense by 2 stages.",
 		shortDesc: "40% chance to lower the target's Sp. Def by 2.",
 	},
+	snowmirage: {
+		name: "Snow Mirage",
+		desc: "The weather becomes Snow for 5 turns, and the user creates a substitute that has 1/4 of its maximum HP, rounded down, without losing any HP. Fails if the user has already taken a move action since switching in. If the user already has a substitute or the weather is already Snow, the other effect still happens.",
+		shortDesc: "First turn out only. Starts snow and makes a free substitute.",
+	},
 	snowscape: {
 		name: "Snowscape",
 		desc: "For 5 turns, the weather becomes Snow. During the effect, the Defense of Ice-type Pokemon is multiplied by 1.5 when taking damage from a physical attack. Lasts for 8 turns if the user is holding Icy Rock. Fails if the current weather is Snow.",

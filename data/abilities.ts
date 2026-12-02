@@ -11010,4 +11010,23 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		rating: 4,
 		num: -138,
 	},
+	afterimage: {
+		onDamagingHit(damage, target, source, move) {
+			this.effectState.hitTurn = this.turn;
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			this.effectState.hitTurn = this.turn;
+		},
+		onResidualOrder: 28,
+		onResidualSubOrder: 2,
+		onResidual(pokemon) {
+			if (this.effectState.hitTurn === this.turn) return;
+			this.add('-activate', pokemon, 'ability: Afterimage');
+			this.actions.useMove('iceshard', pokemon);
+		},
+		flags: {},
+		name: "Afterimage",
+		rating: 3,
+		num: -139,
+	},
 };

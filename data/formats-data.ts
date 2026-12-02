@@ -8001,4 +8001,12 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		tier: "UU",
 		natDexTier: "A-",
 	},
+	kubfudelta: {
+		tier: "LC",
+		natDexTier: "LC",
+	},
+	urshifudelta: {
+		tier: "OU",
+		natDexTier: "S",
+	},
 };
