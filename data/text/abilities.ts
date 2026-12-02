@@ -32,8 +32,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	afterimage: {
 		name: "Afterimage",
-		desc: "At the end of each turn, this Pokemon uses Ice Shard if neither it nor its substitute was hit by a damaging move during that turn. Ice Shard is used even if this Pokemon does not know it, and no PP is spent.",
-		shortDesc: "End of turn: uses Ice Shard if neither it nor its substitute was hit by an attack.",
+		desc: "At the end of each turn, this Pokemon uses Ice Shard if it used a move during that turn and neither it nor its substitute was hit by a damaging move during that turn. A move that misses or fails still counts, but being prevented from moving does not. Ice Shard is used even if this Pokemon does not know it, and no PP is spent.",
+		shortDesc: "End of turn: uses Ice Shard if it used a move and neither it nor its substitute was hit by an attack.",
 
 		activate: "  [POKEMON] strikes from its afterimage!",
 	},
