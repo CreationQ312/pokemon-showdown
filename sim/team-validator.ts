@@ -525,20 +525,20 @@ export class TeamValidator {
 
 		let outOfBattleSpecies = species;
 		let tierSpecies = species;
-		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja' && this.format.mod !== 'gen9legendsou') {
+		if (ability.id === 'battlebond' && toID(species.baseSpecies) === 'greninja' && species.id !== 'greninjadelta' && species.id !== 'greninjaomega' && this.format.mod !== 'gen9legendsou') {
 			outOfBattleSpecies = dex.species.get('greninjabond');
 			if (ruleTable.has('obtainableformes')) {
 				tierSpecies = outOfBattleSpecies;
 			}
 		}
-		if (ability.id === 'battlebond' && tierSpecies.name === 'greninjadelta' && this.format.mod !== 'gen9legendsou') {
+		if (ability.id === 'battlebond' && species.id === 'greninjadelta' && this.format.mod !== 'gen9legendsou') {
 			outOfBattleSpecies = dex.species.get('greninjadeltabond');
 			if (ruleTable.has('obtainableformes')) {
 				tierSpecies = outOfBattleSpecies;
 			}
 		}
-		if (ability.id === 'battlebond' && tierSpecies.name === 'greninjaomega' && this.format.mod !== 'gen9legendsou') {
-			outOfBattleSpecies = dex.species.get('greninjadeltabond');
+		if (ability.id === 'battlebond' && species.id === 'greninjaomega' && this.format.mod !== 'gen9legendsou') {
+			outOfBattleSpecies = dex.species.get('greninjaomegabond');
 			if (ruleTable.has('obtainableformes')) {
 				tierSpecies = outOfBattleSpecies;
 			}

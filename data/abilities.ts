@@ -10828,8 +10828,8 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onStart(pokemon) {
 			if (this.field.isWeather('sandstorm') && 
 			(pokemon.species.id === "torterrabond" ||
-					(pokemon.species.id === "luxray" &&
-						pokemon.ability === "prowlbond")) &&
+					(pokemon.species.id === "torterra" &&
+						pokemon.ability === "stratabond")) &&
 				pokemon.hp &&
 				!pokemon.transformed) {
 				this.add('-activate', pokemon, 'ability: Strata Bond');
@@ -10882,7 +10882,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 				source.species.id === "cinccinobond" || source.species.id === "cinccinocharm"
 			){
 				source.abilityState.hitCount++;
-				if (source.abilityState.hitCount === 5 && source.species.id === "cinccinobond" || (source.species.id === "cinccino" && source.ability === "charmbond")) {
+				if (source.abilityState.hitCount === 5 && (source.species.id === "cinccinobond" || (source.species.id === "cinccino" && source.ability === "charmbond"))) {
 					this.add('-activate', source, 'ability: Charm Bond');
 					source.formeChange('Cinccino-Charm', this.effect, true);
 				}
@@ -10931,7 +10931,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 				}
 		},
 		onModifyMove(move, attacker) {
-			if (move.id === 'hydropump' && attacker.species.name && !attacker.transformed) {
+			if (move.id === 'hydropump' && attacker.species.name === 'Kingdra-Coral' && !attacker.transformed) {
 				move.basePower = 120;
 				move.accuracy = true;
 			}
