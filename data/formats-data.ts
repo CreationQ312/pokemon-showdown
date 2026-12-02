@@ -8007,6 +8007,6 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 	},
 	urshifudelta: {
 		tier: "OU",
-		natDexTier: "S",
+		natDexTier: "A-",
 	},
 };
