@@ -11021,6 +11021,7 @@ export const Abilities: import("../sim/dex-abilities").AbilityDataTable = {
 		onResidualSubOrder: 2,
 		onResidual(pokemon) {
 			if (this.effectState.hitTurn === this.turn) return;
+			if (!pokemon.moveThisTurn) return;
 			this.add('-activate', pokemon, 'ability: Afterimage');
 			this.actions.useMove('iceshard', pokemon);
 		},
