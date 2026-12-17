@@ -22200,7 +22200,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		baseSpecies: "Typhlosion",
 		forme: "Delta",
 		types: ["Electric"],
-		baseStats: { hp: 73, atk: 84, def: 73, spa: 124, spd: 80, spe: 100 },
+		baseStats: { hp: 73, atk: 74, def: 73, spa: 134, spd: 80, spe: 100 },
 		abilities: { 0: "Surge", H: "Drizzle" },
 		weightkg: 75.5,
 		heightm: 1.7,
